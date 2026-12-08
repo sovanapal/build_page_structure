@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Portfolio of Sovana Pal, a polytechnic student learning web development.">
+  <meta name="theme-color" content="#246bfd">
+  <title>Sovana Pal | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sovana Pal</h1>
+    <p>Polytechnic student learning web development</p>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <img
+        src="images/avatar.svg"
+        alt="Sovana Pal"
+        width="120"
+        height="120"
+      >
+      <p>
+        I am a polytechnic student who enjoys building simple, secure
+        websites and learning how the web works.
+      </p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul>
+        <li>HTML5</li>
+        <li>CSS</li>
+        <li>PHP and MySQL</li>
+        <li>Responsive design</li>
+        <li>Git and GitHub</li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+
+      <article>
+        <h3>Simple Blog</h3>
+        <p>
+          A PHP and MySQL blog with login, search, pagination,
+          and user roles.
+        </p>
+      </article>
+
+      <article>
+        <h3>Personal Portfolio Landing Page</h3>
+        <p>
+          A one-page responsive portfolio built with semantic HTML,
+          Flexbox, and Grid.
+        </p>
+      </article>
+
+      <article>
+        <h3>Android App</h3>
+        <p>
+          A mobile app in progress, developed during my Android
+          App Development internship.
+        </p>
+      </article>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+
+      <form action="#" method="post">
+        <p>
+          <label for="name">Name</label><br>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="email">Email</label><br>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="message">Message</label><br>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            cols="40"
+            minlength="10"
+            required
+          ></textarea>
+        </p>
+
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sovana Pal</p>
+  </footer>
+</body>
+</html>
