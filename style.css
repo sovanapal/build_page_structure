@@ -1,39 +1,62 @@
+
+/* =================================
+   OLIVE CREAM PORTFOLIO THEME
+================================= */
+
 :root {
-  --primary: #246bfd;
-  --text: #1f2937;
-  --surface: #ffffff;
-  --background: #f4f7fb;
+  --primary: #858B58;
+  --text: #373B2C;
+  --surface: #FFFFFF;
+  --background: #F7F5E8;
+  --light-olive: #DDE2C8;
 }
 
+/* Reset */
 * {
   box-sizing: border-box;
 }
 
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body Styling */
 body {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 1.5rem;
+
   color: var(--text);
   background: var(--background);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: "Poppins", sans-serif;
   line-height: 1.6;
 }
 
+/* Header, Main and Footer */
 header,
 main,
 footer {
   background: var(--surface);
 }
 
+/* Header */
 header {
   padding: 1.5rem;
   border-bottom: 3px solid var(--primary);
 }
 
+header h1 {
+  color: var(--text);
+}
+
+/* Navigation */
 nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+
   padding: 0;
   list-style: none;
 }
@@ -41,34 +64,82 @@ nav ul {
 nav a {
   color: var(--primary);
   font-weight: 700;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
 }
 
+/* Navigation Hover Effect */
+nav a:hover,
+nav a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Main Content */
 main {
   padding: 0 1.5rem;
 }
 
+/* Sections */
 section {
   scroll-margin-top: 1rem;
   padding: 1.5rem 0;
 }
 
+/* Responsive Project Grid */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Project Heading */
+#projects h2 {
+  grid-column: 1 / -1;
+}
+
+/* Project Cards */
 article {
   margin-bottom: 1rem;
   padding: 1rem;
+
   border-left: 4px solid var(--primary);
-  background: #eef4ff;
+  border-radius: 8px;
+
+  background: var(--light-olive);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+/* Project Card Hover Effect */
+article:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 4px 12px
+    rgba(55, 59, 44, 0.12);
+}
+
+#projects article {
+  margin-bottom: 0;
+}
+
+/* Images */
 img {
   display: block;
   max-width: 100%;
   height: auto;
+  border-radius: 8px;
 }
 
+/* Form Labels */
 label {
   font-weight: 700;
 }
 
+/* Form Elements */
 input,
 textarea,
 button {
@@ -80,25 +151,72 @@ textarea {
   width: min(100%, 30rem);
   margin-top: 0.25rem;
   padding: 0.6rem;
+
   border: 1px solid #9ca3af;
   border-radius: 0.25rem;
 }
 
+/* Input Focus Effect */
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+/* Button */
 button {
   padding: 0.65rem 1rem;
+
   border: 0;
   border-radius: 0.25rem;
-  color: #fff;
+
+  color: #FFFFFF;
   background: var(--primary);
+
   cursor: pointer;
+  transition: background 0.3s ease;
 }
 
+/* Button Hover Effect */
 button:hover,
 button:focus-visible {
-  background: #174fb7;
+  background: var(--text);
 }
 
+/* Footer */
 footer {
   padding: 1rem 1.5rem;
   text-align: center;
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 0.75rem;
+  }
+
+  header {
+    padding: 1rem;
+  }
+
+  main {
+    padding: 0 1rem;
+  }
+
+  /* One project card per row on phones */
+  #projects {
+    grid-template-columns: 1fr;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+
+  section {
+    padding: 1rem 0;
+  }
 }
