@@ -1,222 +1,106 @@
+/* style.css - Week 2: Style It with CSS */
 
-/* =================================
-   OLIVE CREAM PORTFOLIO THEME
-================================= */
-
+/* 1. Colour scheme and spacing variables */
 :root {
-  --primary: #858B58;
-  --text: #373B2C;
-  --surface: #FFFFFF;
-  --background: #F7F5E8;
-  --light-olive: #DDE2C8;
+  --primary: #1b5e3b;   /* buttons and hover highlights */
+  --link: #1b5e3b;      /* links and accents */
+  --dark: #0f3d26;      /* header and footer */
+  --light: #eaf4ee;     /* card and skill backgrounds */
+  --border: #cfe3d6;
+  --page: #ffffff;      /* page background */
+  --text: #0f3d26;      /* body text */
+  --error: #b3261e;
+  --space: 1rem;
 }
 
-/* Reset */
-* {
-  box-sizing: border-box;
+/* Dark mode: JavaScript sets data-theme="dark" on the <html> element */
+:root[data-theme="dark"] {
+  --link: #7ddba0;
+  --light: #16281f;
+  --border: #2b4a3a;
+  --page: #0c1712;
+  --text: #e6f2ea;
+  --error: #ff9b94;
 }
 
-/* Smooth Scrolling */
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
 
-/* Body Styling */
+/* 2. Google Font (Poppins, linked in index.html) */
 body {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem;
-
-  color: var(--text);
-  background: var(--background);
-
-  font-family: "Poppins", sans-serif;
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
   line-height: 1.6;
-}
-
-/* Header, Main and Footer */
-header,
-main,
-footer {
-  background: var(--surface);
-}
-
-/* Header */
-header {
-  padding: 1.5rem;
-  border-bottom: 3px solid var(--primary);
-}
-
-header h1 {
   color: var(--text);
+  background: var(--page);
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Navigation */
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+/* 3. Links with hover and keyboard focus effects */
+a { color: var(--link); transition: color 0.2s; }
+a:hover { color: var(--text); text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
-  padding: 0;
-  list-style: none;
-}
+/* Header and navigation (Flexbox) */
+header { background: var(--dark); color: #fff; text-align: center; padding: 2rem var(--space) var(--space); }
+header h1 { margin: 0 0 0.5rem; font-size: 2.25rem; }
+header p { margin: 0 0 var(--space); }
+header :focus-visible { outline-color: #fff; }
 
-nav a {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: none;
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space); margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding: 0.5rem 1rem; color: #fff; text-decoration: none; border-radius: 6px; transition: background 0.2s; }
+nav a:hover { background: var(--primary); color: #fff; }
 
-  transition: color 0.3s ease;
-}
+/* Sections and spacing */
+main { max-width: 960px; margin: 0 auto; padding: 0 var(--space); }
+section { padding: 2.5rem 0; }
+h2 { display: inline-block; margin: 0 0 var(--space); padding-bottom: 0.25rem; font-size: 1.6rem; border-bottom: 3px solid var(--link); }
+#about img { display: block; margin-bottom: var(--space); border-radius: 50%; }
 
-/* Navigation Hover Effect */
-nav a:hover,
-nav a:focus-visible {
-  color: var(--text);
-  text-decoration: underline;
-}
+/* Skills list */
+#skills ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+#skills li { padding: 0.4rem 1rem; background: var(--light); border: 1px solid var(--border); border-radius: 999px; font-weight: 600; transition: background 0.2s, color 0.2s; }
+#skills li:hover { background: var(--primary); color: #fff; }
 
-/* Main Content */
-main {
-  padding: 0 1.5rem;
-}
+/* 4. Project cards: three side by side on a laptop (CSS Grid) */
+#projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+#projects h2 { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
+article { padding: 1.25rem; background: var(--light); border: 1px solid var(--border); border-radius: 12px; transition: transform 0.2s, box-shadow 0.2s; }
+article:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(15, 61, 38, 0.15); }
+article h3 { margin: 0 0 0.5rem; color: var(--link); }
+article p { margin: 0; }
 
-/* Sections */
-section {
-  scroll-margin-top: 1rem;
-  padding: 1.5rem 0;
-}
-
-/* Responsive Project Grid */
-#projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-/* Project Heading */
-#projects h2 {
-  grid-column: 1 / -1;
-}
-
-/* Project Cards */
-article {
-  margin-bottom: 1rem;
-  padding: 1rem;
-
-  border-left: 4px solid var(--primary);
-  border-radius: 8px;
-
-  background: var(--light-olive);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-/* Project Card Hover Effect */
-article:hover {
-  transform: translateY(-4px);
-
-  box-shadow: 0 4px 12px
-    rgba(55, 59, 44, 0.12);
-}
-
-#projects article {
-  margin-bottom: 0;
-}
-
-/* Images */
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-/* Form Labels */
-label {
-  font-weight: 700;
-}
-
-/* Form Elements */
-input,
-textarea,
-button {
-  font: inherit;
-}
-
-input,
-textarea {
-  width: min(100%, 30rem);
-  margin-top: 0.25rem;
-  padding: 0.6rem;
-
-  border: 1px solid #9ca3af;
-  border-radius: 0.25rem;
-}
-
-/* Input Focus Effect */
-input:focus,
-textarea:focus {
-  outline: 2px solid var(--primary);
-  border-color: var(--primary);
-}
-
-/* Button */
-button {
-  padding: 0.65rem 1rem;
-
-  border: 0;
-  border-radius: 0.25rem;
-
-  color: #FFFFFF;
-  background: var(--primary);
-
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-/* Button Hover Effect */
-button:hover,
-button:focus-visible {
-  background: var(--text);
-}
+/* Contact form and button hover effect */
+form { max-width: 480px; }
+label { font-weight: 600; }
+input, textarea { width: 100%; margin-top: 0.25rem; padding: 0.6rem 0.75rem; border: 1px solid #b7cfc0; border-radius: 6px; font: inherit; background: var(--page); color: var(--text); }
+input:focus, textarea:focus { border-color: var(--primary); }
+button { padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+button:hover { background: var(--dark); transform: translateY(-2px); }
 
 /* Footer */
-footer {
-  padding: 1rem 1.5rem;
-  text-align: center;
+footer { padding: var(--space); background: var(--dark); color: #fff; text-align: center; }
+footer p { margin: 0; }
+
+/* 5. Phones: stack the cards one below the other */
+@media (max-width: 700px) {
+  header h1 { font-size: 1.75rem; }
+  nav ul { flex-direction: column; align-items: center; gap: 0.25rem; }
+  nav a { min-width: 160px; text-align: center; }
+  #projects { grid-template-columns: 1fr; }
+  form button { width: 100%; }
 }
 
-/* =================================
-   MOBILE RESPONSIVE DESIGN
-================================= */
+/* Week 3: JavaScript features */
 
-@media (max-width: 600px) {
+/* Form check: error message and highlighted field */
+.error { display: block; min-height: 1.25rem; color: var(--error); font-size: 0.9rem; }
+input.invalid { border-color: var(--error); }
+#form-status { margin: 0.75rem 0 0; font-weight: 600; }
 
-  body {
-    padding: 0.75rem;
-  }
+/* Dark / light mode button */
+#theme-toggle { margin-top: var(--space); background: transparent; border: 2px solid #fff; }
+#theme-toggle:hover { background: #fff; color: var(--dark); }
 
-  header {
-    padding: 1rem;
-  }
-
-  main {
-    padding: 0 1rem;
-  }
-
-  /* One project card per row on phones */
-  #projects {
-    grid-template-columns: 1fr;
-  }
-
-  nav ul {
-    gap: 0.75rem;
-  }
-
-  section {
-    padding: 1rem 0;
-  }
-}
+/* Back to top button: hidden until the page is scrolled */
+#back-to-top { position: fixed; right: var(--space); bottom: var(--space); opacity: 0; visibility: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); transition: opacity 0.3s, visibility 0.3s, background 0.2s, transform 0.2s; }
+#back-to-top.visible { opacity: 1; visibility: visible; }
