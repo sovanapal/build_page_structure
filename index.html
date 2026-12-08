@@ -1,37 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description"
-        content="Portfolio of Sovana Pal, a polytechnic student learning web development.">
-
-  <meta name="theme-color" content="#F7F5E8">
-
   <title>Sovana Pal | Portfolio</title>
-
-  <!-- Google Font: Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-  <!-- CSS Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-  <!-- Header and Navigation -->
   <header>
     <h1>Sovana Pal</h1>
-
     <p>Polytechnic student learning web development</p>
-
-    <nav aria-label="Main navigation">
+    <nav>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -39,32 +22,18 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
   </header>
 
-  <!-- Main Content -->
   <main>
-
-    <!-- About Section -->
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About Me</h2>
-
-      <img
-        src="images/avatar.svg"
-        alt="Sovana Pal"
-        width="120"
-        height="120"
-      >
-
-      <p>
-        I am a polytechnic student who enjoys building simple, secure
-        websites and learning how the web works.
-      </p>
+    <section id="about">
+      <h2>About</h2>
+      <img src="images/avatar.svg" alt="Blue circle with the initials SP for Sovana Pal" width="120" height="120">
+      <p>I am a polytechnic student who enjoys building simple, secure websites and learning how the web works.</p>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">My Skills</h2>
-
+    <section id="skills">
+      <h2>Skills</h2>
       <ul>
         <li>HTML5</li>
         <li>CSS</li>
@@ -74,89 +43,48 @@
       </ul>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">My Projects</h2>
-
+    <section id="projects">
+      <h2>Projects</h2>
       <article>
         <h3>Simple Blog</h3>
-        <p>
-          A PHP and MySQL blog with login, search, pagination,
-          and user roles.
-        </p>
+        <p>A PHP and MySQL blog with login, search, pagination and user roles.</p>
       </article>
-
       <article>
         <h3>Personal Portfolio Landing Page</h3>
-        <p>
-          A one-page responsive portfolio built with semantic HTML,
-          Flexbox, and Grid.
-        </p>
+        <p>A one-page responsive portfolio built with semantic HTML, Flexbox and Grid.</p>
       </article>
-
       <article>
-        <h3>Android App</h3>
-        <p>
-          A mobile app in progress, developed during my Android
-          App Development internship.
-        </p>
+        <h3>Android App (in progress)</h3>
+        <p>A mobile app I am building during my Android App Development internship.</p>
       </article>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact Me</h2>
-
-      <form action="#" method="post">
-
+    <section id="contact">
+      <h2>Contact</h2>
+      <form action="#" method="post" novalidate>
         <p>
           <label for="name">Name</label><br>
-
-          <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            required
-          >
+          <input type="text" id="name" name="name" required>
         </p>
-
         <p>
           <label for="email">Email</label><br>
-
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            required
-          >
+          <input type="email" id="email" name="email" aria-describedby="email-error" required>
+          <span id="email-error" class="error" role="alert"></span>
         </p>
-
         <p>
           <label for="message">Message</label><br>
-
-          <textarea
-            id="message"
-            name="message"
-            rows="5"
-            cols="40"
-            minlength="10"
-            required
-          ></textarea>
+          <textarea id="message" name="message" rows="5" cols="40" required></textarea>
         </p>
-
-        <button type="submit">Send Message</button>
-
+        <button type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
       </form>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Sovana Pal. All rights reserved.</p>
-  </footer>
+  <button type="button" id="back-to-top" aria-label="Back to top">&uarr; Top</button>
 
+  <footer>
+    <p>&copy; 2026 Sovana Pal</p>
+  </footer>
 </body>
 </html>
