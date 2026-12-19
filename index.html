@@ -1,90 +1,235 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sovana Pal | Portfolio</title>
+
+  <meta name="description"
+    content="Personal portfolio of Sovana Pal, a Computer Science and Technology diploma student interested in software and web development.">
+
+  <meta name="author" content="Sovana Pal">
+
+  <title>Sovana Pal | Personal Portfolio</title>
+
+  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS File -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript File -->
   <script src="script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- Header -->
   <header>
     <h1>Sovana Pal</h1>
-    <p>Polytechnic student learning web development</p>
-    <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+
+    <p>Computer Science & Technology Student | Aspiring Software Developer</p>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+
+    <!-- Theme Toggle -->
+    <button
+      type="button"
+      id="theme-toggle"
+      aria-pressed="false">
+      Dark mode
+    </button>
   </header>
 
+  <!-- Main Content -->
   <main>
+
+    <!-- About Section -->
     <section id="about">
-      <h2>About</h2>
-      <img src="images/avatar.svg" alt="Blue circle with the initials SP for Sovana Pal" width="120" height="120">
-      <p>I am a polytechnic student who enjoys building simple, secure websites and learning how the web works.</p>
+
+      <h2>About Me</h2>
+
+      <img
+        src="avatar.svg"
+        alt="SP initials representing Sovana Pal"
+        width="120"
+        height="120">
+
+      <p>
+        Hello! I am Sovana Pal, a second-year Diploma student
+        in Computer Science and Technology at Women's
+        Polytechnic College.
+      </p>
+
+      <p>
+        I am passionate about technology, programming and
+        creative problem-solving. I enjoy learning new
+        technologies and developing practical projects
+        that improve my technical skills.
+      </p>
+
     </section>
 
+    <!-- Skills Section -->
     <section id="skills">
-      <h2>Skills</h2>
+
+      <h2>My Skills</h2>
+
       <ul>
         <li>HTML5</li>
-        <li>CSS</li>
-        <li>PHP and MySQL</li>
-        <li>Responsive design</li>
-        <li>Git and GitHub</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>PHP</li>
+        <li>MySQL</li>
+        <li>Responsive Web Design</li>
+        <li>Git & GitHub</li>
+        <li>Java Programming</li>
       </ul>
+
     </section>
 
+    <!-- Projects Section -->
     <section id="projects">
-      <h2>Projects</h2>
+
+      <h2>My Projects</h2>
+
       <article>
-        <h3>Simple Blog</h3>
-        <p>A PHP and MySQL blog with login, search, pagination and user roles.</p>
+        <h3>Personal Portfolio Website</h3>
+
+        <p>
+          A responsive personal portfolio developed using
+          HTML, CSS and JavaScript to showcase my skills,
+          projects and learning journey.
+        </p>
+
+        <a
+          href="https://github.com/sovanapal/build_page_structure"
+          target="_blank"
+          rel="noopener noreferrer">
+          View Project
+        </a>
       </article>
+
       <article>
-        <h3>Personal Portfolio Landing Page</h3>
-        <p>A one-page responsive portfolio built with semantic HTML, Flexbox and Grid.</p>
+        <h3>Simple Blog Website</h3>
+
+        <p>
+          A blog website project focused on learning
+          full-stack development concepts, PHP,
+          MySQL and user interaction.
+        </p>
+
+        <span>Project in progress</span>
       </article>
+
       <article>
-        <h3>Android App (in progress)</h3>
-        <p>A mobile app I am building during my Android App Development internship.</p>
+        <h3>To-Do List Application</h3>
+
+        <p>
+          A task management application designed to
+          organise daily activities and practise
+          JavaScript functionality.
+        </p>
+
+        <span>Project in progress</span>
       </article>
+
     </section>
 
+    <!-- Contact Section -->
     <section id="contact">
-      <h2>Contact</h2>
-      <form action="#" method="post" novalidate>
-        <p>
-          <label for="name">Name</label><br>
-          <input type="text" id="name" name="name" required>
+
+      <h2>Contact Me</h2>
+
+      <p>
+        Have a project idea or want to connect?
+        Feel free to get in touch.
+      </p>
+
+      <form novalidate>
+
+        <label for="name">Your Name</label>
+
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your name"
+          required>
+
+        <label for="email">Your Email</label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          aria-describedby="email-error"
+          required>
+
+        <span
+          id="email-error"
+          class="error"
+          aria-live="polite">
+        </span>
+
+        <label for="message">Your Message</label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Write your message here..."
+          required></textarea>
+
+        <button type="submit">
+          Submit Message
+        </button>
+
+        <p
+          id="form-status"
+          role="status"
+          aria-live="polite">
         </p>
-        <p>
-          <label for="email">Email</label><br>
-          <input type="email" id="email" name="email" aria-describedby="email-error" required>
-          <span id="email-error" class="error" role="alert"></span>
-        </p>
-        <p>
-          <label for="message">Message</label><br>
-          <textarea id="message" name="message" rows="5" cols="40" required></textarea>
-        </p>
-        <button type="submit">Send message</button>
-        <p id="form-status" role="status"></p>
+
       </form>
+
     </section>
+
   </main>
 
-  <button type="button" id="back-to-top" aria-label="Back to top">&uarr; Top</button>
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    id="back-to-top"
+    aria-label="Back to top">
+    ↑ Top
+  </button>
 
+  <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Sovana Pal</p>
+
+    <p>
+      &copy; 2026 Sovana Pal. All Rights Reserved.
+    </p>
+
+    <p>
+      Designed and developed with HTML, CSS and JavaScript.
+    </p>
+
   </footer>
+
 </body>
 </html>
