@@ -1,106 +1,310 @@
-/* style.css - Week 2: Style It with CSS */
 
-/* 1. Colour scheme and spacing variables */
 :root {
-  --primary: #1b5e3b;   /* buttons and hover highlights */
-  --link: #1b5e3b;      /* links and accents */
-  --dark: #0f3d26;      /* header and footer */
-  --light: #eaf4ee;     /* card and skill backgrounds */
-  --border: #cfe3d6;
-  --page: #ffffff;      /* page background */
-  --text: #0f3d26;      /* body text */
+  --primary: #858B58;
+  --link: #687044;
+  --dark: #373B2C;
+  --light: #DDE2C8;
+  --border: #c7cba9;
+  --page: #F7F5E8;
+  --text: #373B2C;
   --error: #b3261e;
   --space: 1rem;
 }
 
-/* Dark mode: JavaScript sets data-theme="dark" on the <html> element */
 :root[data-theme="dark"] {
-  --link: #7ddba0;
-  --light: #16281f;
-  --border: #2b4a3a;
-  --page: #0c1712;
-  --text: #e6f2ea;
+  --primary: #aeb77a;
+  --link: #c7d39a;
+  --dark: #202319;
+  --light: #303526;
+  --border: #50583d;
+  --page: #191c15;
+  --text: #f0f0e5;
   --error: #ff9b94;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-/* 2. Google Font (Poppins, linked in index.html) */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: "Poppins", Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Poppins", sans-serif;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  padding: 2rem 5%;
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 2.2rem;
+}
+
+header p {
+  margin: 0.5rem 0 1rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+nav a {
+  font-weight: 600;
+}
+
+main {
+  width: min(1100px, 90%);
+  margin: 2rem auto;
+}
+
+section {
+  margin-bottom: 2.5rem;
+  padding: 1.8rem;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+section h2 {
+  margin-top: 0;
+  color: var(--primary);
+  font-size: 1.6rem;
+}
+
+#about img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 1rem 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+#skills li {
+  padding: 0.6rem 1rem;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+#skills li:hover {
+  transform: translateY(-4px);
+  background: var(--border);
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+#projects h2 {
+  grid-column: 1 / -1;
+}
+
+#projects article {
+  padding: 1.3rem;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#projects article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(55, 59, 44, 0.12);
+}
+
+#projects article h3 {
+  margin-top: 0;
+  color: var(--dark);
+}
+
+#contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+#contact label {
+  font-weight: 600;
+}
+
+#contact input,
+#contact textarea {
+  width: 100%;
+  padding: 0.8rem;
   color: var(--text);
   background: var(--page);
-  transition: background 0.3s, color 0.3s;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
-/* 3. Links with hover and keyboard focus effects */
-a { color: var(--link); transition: color 0.2s; }
-a:hover { color: var(--text); text-decoration: underline; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+#contact input:focus,
+#contact textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 
-/* Header and navigation (Flexbox) */
-header { background: var(--dark); color: #fff; text-align: center; padding: 2rem var(--space) var(--space); }
-header h1 { margin: 0 0 0.5rem; font-size: 2.25rem; }
-header p { margin: 0 0 var(--space); }
-header :focus-visible { outline-color: #fff; }
+button {
+  padding: 0.7rem 1.2rem;
+  color: #ffffff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
 
-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space); margin: 0; padding: 0; list-style: none; }
-nav a { display: inline-block; padding: 0.5rem 1rem; color: #fff; text-decoration: none; border-radius: 6px; transition: background 0.2s; }
-nav a:hover { background: var(--primary); color: #fff; }
+button:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
 
-/* Sections and spacing */
-main { max-width: 960px; margin: 0 auto; padding: 0 var(--space); }
-section { padding: 2.5rem 0; }
-h2 { display: inline-block; margin: 0 0 var(--space); padding-bottom: 0.25rem; font-size: 1.6rem; border-bottom: 3px solid var(--link); }
-#about img { display: block; margin-bottom: var(--space); border-radius: 50%; }
+#theme-toggle {
+  margin-top: 1rem;
+}
 
-/* Skills list */
-#skills ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-#skills li { padding: 0.4rem 1rem; background: var(--light); border: 1px solid var(--border); border-radius: 999px; font-weight: 600; transition: background 0.2s, color 0.2s; }
-#skills li:hover { background: var(--primary); color: #fff; }
+.error {
+  color: var(--error);
+  font-size: 0.9rem;
+}
 
-/* 4. Project cards: three side by side on a laptop (CSS Grid) */
-#projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-#projects h2 { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
-article { padding: 1.25rem; background: var(--light); border: 1px solid var(--border); border-radius: 12px; transition: transform 0.2s, box-shadow 0.2s; }
-article:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(15, 61, 38, 0.15); }
-article h3 { margin: 0 0 0.5rem; color: var(--link); }
-article p { margin: 0; }
+input.invalid,
+textarea.invalid {
+  border: 2px solid var(--error);
+}
 
-/* Contact form and button hover effect */
-form { max-width: 480px; }
-label { font-weight: 600; }
-input, textarea { width: 100%; margin-top: 0.25rem; padding: 0.6rem 0.75rem; border: 1px solid #b7cfc0; border-radius: 6px; font: inherit; background: var(--page); color: var(--text); }
-input:focus, textarea:focus { border-color: var(--primary); }
-button { padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s; }
-button:hover { background: var(--dark); transform: translateY(-2px); }
+#form-status {
+  font-weight: 600;
+}
 
-/* Footer */
-footer { padding: var(--space); background: var(--dark); color: #fff; text-align: center; }
-footer p { margin: 0; }
+#back-to-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: none;
+  z-index: 100;
+}
 
-/* 5. Phones: stack the cards one below the other */
+#back-to-top.visible {
+  display: block;
+}
+
+footer {
+  padding: 1.5rem;
+  background: var(--light);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+  #projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile layout */
 @media (max-width: 700px) {
-  header h1 { font-size: 1.75rem; }
-  nav ul { flex-direction: column; align-items: center; gap: 0.25rem; }
-  nav a { min-width: 160px; text-align: center; }
-  #projects { grid-template-columns: 1fr; }
-  form button { width: 100%; }
+  header {
+    padding: 1.5rem 4%;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  main {
+    width: 92%;
+    margin: 1.2rem auto;
+  }
+
+  section {
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #projects {
+    grid-template-columns: 1fr;
+  }
+
+  #skills ul {
+    flex-direction: column;
+  }
+
+  #skills li {
+    width: 100%;
+  }
+
+  #contact button {
+    width: 100%;
+  }
 }
 
-/* Week 3: JavaScript features */
+/* Small mobile screens */
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
 
-/* Form check: error message and highlighted field */
-.error { display: block; min-height: 1.25rem; color: var(--error); font-size: 0.9rem; }
-input.invalid { border-color: var(--error); }
-#form-status { margin: 0.75rem 0 0; font-weight: 600; }
+  section h2 {
+    font-size: 1.35rem;
+  }
 
-/* Dark / light mode button */
-#theme-toggle { margin-top: var(--space); background: transparent; border: 2px solid #fff; }
-#theme-toggle:hover { background: #fff; color: var(--dark); }
-
-/* Back to top button: hidden until the page is scrolled */
-#back-to-top { position: fixed; right: var(--space); bottom: var(--space); opacity: 0; visibility: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); transition: opacity 0.3s, visibility 0.3s, background 0.2s, transform 0.2s; }
-#back-to-top.visible { opacity: 1; visibility: visible; }
+  section {
+    padding: 1rem;
+  }
+}
